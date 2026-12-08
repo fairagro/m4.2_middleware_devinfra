@@ -122,9 +122,9 @@ The `python-product` profile MUST allow the shared product Dev Container entry f
 targets that include `python-product` MAY sync those files; Infra MUST keep owning its GitOps Dev Container locally
 until a dedicated adoption issue explicitly changes that contract. Documentation (`docs/sync.md` and/or
 `docs/devcontainer.md`) MUST state this split and MUST list pin-ownership buckets: shared / foundation-eligible
-(including Helm, minikube as the current product local-cluster tool, and git-lfs as shared-eligible),
-python-product-only app/quality pins, and Infra-owned gitops pins (at least argocd, kind, and chart-testing / `ct`)
-until adoption.
+(including Helm, minikube as the current product local-cluster tool, and **git-lfs** as a required shared image
+install), python-product-only app/quality pins, and Infra-owned gitops pins (at least argocd, kind, and chart-testing /
+`ct`) until adoption.
 
 #### Scenario: Product profile lists Dev Container files
 
@@ -142,6 +142,7 @@ until adoption.
 
 - **WHEN** a contributor reads sync or Dev Container docs for profile overlays
 - **THEN** they find shared vs python-product vs Infra-owned pin buckets
+- **AND** they learn git-lfs is a required shared image install
 - **AND** they learn argocd / kind / ct stay Infra-owned until adoption
 - **AND** they learn product minikube→kind is a separate follow-up, not implied by this allowlist split
 
