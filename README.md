@@ -60,8 +60,9 @@ uv run pre-commit install --hook-type pre-commit   # also run from Dev Container
 
 Pre-push **git** hook (dispatcher + `pre-push.d/50-quality`: pre-commit pre-push stage) is installed by
 `./scripts/setup-git-hooks.sh` — see [`docs/quality.md`](docs/quality.md). CST runner params (`CST_BAKE_TARGET`,
-`CST_IMAGE_TAG`, `CST_CONFIG`) are documented there. Git LFS is **not** part of the shared toolchain; products that need
-it (e.g. sql-to-arc) install `git-lfs` product-locally.
+`CST_IMAGE_TAG`, `CST_CONFIG`) are documented there. Git LFS (`git-lfs`) is on the shared Dev Container image
+(`GIT_LFS_VERSION`); products that use LFS still own filter/hook setup (e.g. sql-to-arc `postCreate.d` /
+`pre-push.d/10-git-lfs`).
 
 **OpenSpec split:** product `openspec/specs/` and `openspec/changes/` stay local. The shared principles base is
 `openspec/principles.global.md`; each repo extends it with a local `openspec/principles.md` (do not weaken Supported
