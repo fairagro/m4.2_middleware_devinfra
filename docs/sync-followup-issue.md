@@ -1,14 +1,6 @@
 # Sync follow-up issue template (Devinfra-only — not on the product sync allowlist)
 
-## Type
-
-Task
-
-## Triage
-
-- **severity:** low
-- **practicality:** n/a (no defect path)
-- **cost:** medium (override via CLI if needed)
+Org Issue Type / triage labels are set by the create CLI (not repeated in the body).
 
 ## Problem
 
